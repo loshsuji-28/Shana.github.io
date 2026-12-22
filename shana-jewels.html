@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover timeless traditional Indian jewellery at Shana Jewels. Explore necklaces, jhumkas, bangles and bridal collections.">
+  <title>Shana Jewels | Tradition Meets Timeless Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Theme and reset ---------- */
+    :root{--maroon:#800020;--gold:#C9A04F;--cream:#FFF9F0;--brown:#35251D;--white:#fff;--muted:#806f63;--line:#eadfce;--shadow:0 14px 38px rgba(53,37,29,.10)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--brown);line-height:1.6;overflow-x:hidden}
+    img{display:block;width:100%;object-fit:cover}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1160px,92%);margin:auto}
+    .eyebrow{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    .section{padding:88px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    .section-head h2,.about-copy h2{font:600 clamp(2.1rem,4vw,3.25rem)/1.08 "Cormorant Garamond",serif;margin:10px 0 14px}
+    .section-head p{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--maroon);background:var(--maroon);color:white;padding:13px 23px;font-size:.82rem;font-weight:700;letter-spacing:.04em;transition:.25s}
+    .btn:hover{background:#5e0018;transform:translateY(-2px)}
+    .btn-outline{background:transparent;color:var(--maroon)}
+    .btn-outline:hover{background:var(--maroon);color:white}
+    .gold-line{width:54px;height:2px;background:var(--gold);margin:16px auto}
+    /* ---------- Christmas announcement ---------- */
+    .christmas-banner{position:relative;overflow:hidden;text-align:center;color:white;padding:12px 16px;background:linear-gradient(105deg,#650018,#9d102d 48%,#650018);border-bottom:2px solid var(--gold)}
+    .christmas-banner:before,.christmas-banner:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;top:50%;transform:translateY(-50%);color:#f5dca8;opacity:.65;letter-spacing:8px;font-size:1.05rem;pointer-events:none}
+    .christmas-banner:before{left:2%}.christmas-banner:after{right:2%}
+    .banner-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .banner-copy{font-size:.76rem;letter-spacing:.08em}.banner-copy strong{color:#f4d28e;font-size:.88rem}
+    .banner-offer{font:700 1.05rem "Cormorant Garamond",serif;color:#ffe4a8}
+    .banner-btn{padding:6px 13px;background:var(--gold);color:#35150d;font-size:.7rem;font-weight:700}
+    /* ---------- Header and navigation ---------- */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,249,240,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav-wrap{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 1.2rem "Cormorant Garamond",serif}
+    .brand-name{font:700 1.65rem/1 "Cormorant Garamond",serif;color:var(--maroon);letter-spacing:.04em}
+    .brand-name small{display:block;font:600 .48rem "DM Sans",sans-serif;letter-spacing:.27em;color:var(--gold);text-transform:uppercase;margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:22px;list-style:none}
+    .nav-links a{font-size:.76rem;font-weight:600;color:#59473b;transition:.2s}
+    .nav-links a:hover{color:var(--maroon)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .search-box{display:flex;align-items:center;border-bottom:1px solid #cdbda9;padding:5px 2px;gap:6px}
+    .search-box input{width:100px;border:0;outline:0;background:transparent;font-size:.73rem}
+    .icon-btn{border:0;background:transparent;color:var(--maroon);font-size:1.15rem;padding:5px;position:relative}
+    .count{position:absolute;top:-3px;right:-5px;background:var(--gold);color:#28160e;border-radius:50%;font-size:.58rem;width:16px;height:16px;display:grid;place-items:center}
+    .menu-toggle{display:none;border:0;background:transparent;color:var(--maroon);font-size:1.6rem}
+    /* ---------- Hero ---------- */
+    .hero{min-height:620px;display:grid;grid-template-columns:1fr 1fr;background:#f4eadb}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:75px max(7%,calc((100vw - 1160px)/2))}
+    .hero-copy h1{font:600 clamp(3rem,5vw,5rem)/.98 "Cormorant Garamond",serif;color:var(--maroon);margin:17px 0}
+    .hero-copy p{max-width:460px;color:#6f5d50;margin-bottom:26px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-image{position:relative;min-height:500px}
+    .hero-image img{height:100%;position:absolute;inset:0}
+    .hero-image:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.6);pointer-events:none}
+    .hero-note{position:absolute;bottom:35px;left:-38px;background:var(--cream);padding:17px 23px;box-shadow:var(--shadow);z-index:2}
+    .hero-note strong{display:block;font:600 1.35rem "Cormorant Garamond",serif;color:var(--maroon)}
+    .hero-note span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    /* ---------- Category cards ---------- */
+    .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .category-card{position:relative;overflow:hidden;min-height:310px;background:#e8d8c4}
+    .category-card img{height:310px;transition:transform .6s}
+    .category-card:hover img{transform:scale(1.06)}
+    .category-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(27,13,8,.78))}
+    .category-info{position:absolute;z-index:1;bottom:23px;left:24px;color:white}
+    .category-info h3{font:600 1.7rem "Cormorant Garamond",serif}
+    .category-info a{display:inline-block;margin-top:5px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:3px;color:#f4d99e}
+    /* ---------- Product cards ---------- */
+    .products-section{background:#f5ecdf}
+    .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+    .filter-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .filter-btn{border:1px solid #d9c9b5;background:transparent;padding:8px 14px;color:#665347;font-size:.72rem}
+    .filter-btn.active,.filter-btn:hover{background:var(--maroon);border-color:var(--maroon);color:white}
+    .product-search{border:1px solid #d9c9b5;background:white;padding:9px 12px;min-width:220px;outline-color:var(--gold);font-size:.78rem}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .product-card{background:white;position:relative;box-shadow:0 5px 20px rgba(53,37,29,.045);transition:transform .25s,box-shadow .25s}
+    .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-image{height:250px;position:relative;overflow:hidden;background:#e8dccd}
+    .product-image img{height:100%;transition:transform .5s}
+    .product-card:hover .product-image img{transform:scale(1.05)}
+    .product-tag{position:absolute;top:12px;left:12px;background:var(--maroon);color:white;padding:5px 9px;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
+    .wishlist{position:absolute;right:12px;top:10px;border:0;border-radius:50%;width:34px;height:34px;background:white;color:var(--maroon);font-size:1.1rem;box-shadow:0 3px 12px #0002}
+    .wishlist.active{background:var(--maroon);color:white}
+    .product-info{padding:16px}
+    .product-category{color:#a17b3d;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase}
+    .product-info h3{font:600 1.25rem "Cormorant Garamond",serif;margin:4px 0}
+    .price{font-size:.85rem;font-weight:700;color:var(--maroon)}
+    .old-price{font-size:.72rem;color:#9b8c80;text-decoration:line-through;margin-left:7px;font-weight:400}
+    .product-actions{display:flex;gap:8px;margin-top:13px}
+    .product-actions button{flex:1;padding:8px 5px;font-size:.68rem}
+    .quick-btn{border:1px solid var(--line);background:white;color:var(--brown)}
+    .quick-btn:hover{border-color:var(--maroon);color:var(--maroon)}
+    .no-results{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted)}
+    /* ---------- Christmas offer ---------- */
+    .festive{background:linear-gradient(115deg,#650018,#8d0928);color:white;position:relative;overflow:hidden}
+    .festive:before{content:"✦     ❄      ✧       ❄      ✦";position:absolute;top:24px;right:5%;color:#d8b66f;opacity:.35;font-size:2rem;letter-spacing:10px}
+    .festive-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;position:relative}
+    .festive h2{font:600 clamp(2.5rem,4vw,4rem)/1 "Cormorant Garamond",serif;margin:12px 0}
+    .festive .eyebrow{color:#edc979}
+    .festive p{color:#f3dfe1;max-width:490px;margin:17px 0 24px}
+    .offer-number{font:700 3rem "Cormorant Garamond",serif;color:#f4d18c}
+    .festive-image{height:360px;position:relative}
+    .festive-image img{height:100%;border:8px solid rgba(255,255,255,.12)}
+    .festive .btn{background:var(--gold);border-color:var(--gold);color:#32180e}
+    .offer-note{font-size:.68rem!important;color:#e8c7c8!important;margin-top:14px!important}
+    /* ---------- About and features ---------- */
+    .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .about-image{height:490px;position:relative}
+    .about-image img{height:100%}
+    .about-image:after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold);z-index:-1}
+    .about-copy h2{color:var(--maroon)}
+    .about-copy p{color:var(--muted);margin:14px 0}
+    .signature{font:italic 1.5rem "Cormorant Garamond",serif;color:var(--gold);margin-top:20px}
+    .features{background:#f3e9dc}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .feature-card{text-align:center;padding:28px 18px;background:var(--cream);border:1px solid #ebdfcf}
+    .feature-icon{font-size:1.8rem;color:var(--gold)}
+    .feature-card h3{font:600 1.25rem "Cormorant Garamond",serif;margin:10px 0 5px;color:var(--maroon)}
+    .feature-card p{font-size:.76rem;color:var(--muted)}
+    /* ---------- Gallery ---------- */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:13px}
+    .gallery-item{overflow:hidden;position:relative}
+    .gallery-item:first-child{grid-row:span 2}
+    .gallery-item:nth-child(4){grid-column:span 2}
+    .gallery-item img{height:100%;transition:transform .5s}
+    .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-item:after{content:"";position:absolute;inset:0;border:0 solid rgba(255,255,255,.8);transition:.3s}
+    .gallery-item:hover:after{inset:9px;border-width:1px}
+    /* ---------- Testimonials ---------- */
+    .testimonials{background:#f4eadc}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .review-card{background:white;padding:28px;box-shadow:0 8px 24px #35251d0a}
+    .stars{color:#c99a3e;letter-spacing:3px}
+    .review-card p{font:italic 1.1rem/1.5 "Cormorant Garamond",serif;margin:15px 0;color:#665347}
+    .review-card strong{font-size:.78rem;color:var(--maroon)}
+    .sample-label{text-align:center;font-size:.68rem;color:var(--muted);margin-top:18px}
+    /* ---------- FAQ ---------- */
+    .faq-list{max-width:820px;margin:auto}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-question{width:100%;border:0;background:transparent;text-align:left;padding:20px 4px;display:flex;justify-content:space-between;gap:15px;color:var(--brown);font:600 1.25rem "Cormorant Garamond",serif}
+    .faq-question span:last-child{color:var(--gold);font:400 1.3rem "DM Sans",sans-serif}
+    .faq-answer{display:none;color:var(--muted);font-size:.85rem;padding:0 35px 20px 4px}
+    .faq-item.open .faq-answer{display:block}
+    /* ---------- Contact and footer ---------- */
+    .contact-section{background:#f3e9dc}
+    .contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+    .contact-copy h2{font:600 2.8rem/1 "Cormorant Garamond",serif;color:var(--maroon);margin:12px 0}
+    .contact-copy p{color:var(--muted);margin:12px 0 22px}
+    .contact-detail{margin:15px 0;font-size:.84rem}.contact-detail strong{color:var(--maroon)}
+    .contact-form{background:white;padding:30px;box-shadow:var(--shadow)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.72rem;font-weight:700;color:#6b584b}
+    .field input,.field textarea{width:100%;border:1px solid #e2d7c9;padding:12px;background:#fffdfa;outline-color:var(--gold);font-size:.82rem}
+    .field textarea{min-height:115px;resize:vertical}
+    .form-message{font-size:.78rem;margin-top:12px;color:var(--maroon)}
+    .form-note{font-size:.68rem;color:#89796e;margin-top:12px}
+    .whatsapp{display:inline-block;margin-top:12px;color:var(--maroon);font-size:.8rem;font-weight:700;border-bottom:1px solid var(--gold)}
+    footer{background:#2d1b17;color:#f8eee1;padding:55px 0 20px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px}
+    footer .brand-name{color:#f5dca8}
+    .footer-about p{font-size:.76rem;color:#c8b8aa;margin-top:17px;max-width:280px}
+    .footer-col h3{font:600 1.2rem "Cormorant Garamond",serif;color:#f0d39b;margin-bottom:15px}
+    .footer-col a,.footer-col p{display:block;font-size:.74rem;color:#d1c2b5;margin:9px 0}
+    .footer-col a:hover{color:#f0d39b}
+    .socials{display:flex;gap:12px;margin-top:15px}.socials a{border:1px solid #806c5c;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+    .copyright{border-top:1px solid #5b4438;margin-top:38px;padding-top:18px;text-align:center;color:#bca99a;font-size:.68rem}
+    .back-top{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border:0;background:var(--maroon);color:white;font-size:1.2rem;z-index:30;display:none;box-shadow:var(--shadow)}
+    .back-top.show{display:block}
+    /* ---------- Quick-view modal ---------- */
+    .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(25,13,10,.72);align-items:center;justify-content:center;padding:20px}
+    .modal.show{display:flex}
+    .modal-content{background:var(--cream);width:min(760px,100%);display:grid;grid-template-columns:1fr 1fr;position:relative}
+    .modal-content img{height:100%;min-height:340px}
+    .modal-copy{padding:38px 28px;align-self:center}
+    .modal-copy h3{font:600 2rem "Cormorant Garamond",serif;color:var(--maroon);margin:8px 0}
+    .modal-copy p{font-size:.84rem;color:var(--muted);margin:12px 0 20px}
+    .modal-close{position:absolute;right:12px;top:8px;border:0;background:white;color:var(--maroon);width:32px;height:32px;border-radius:50%;font-size:1.2rem;z-index:2}
+    /* ---------- Responsive layouts ---------- */
+    @media(max-width:1000px){
+      .nav-links{gap:13px}.nav-links a{font-size:.7rem}.search-box input{width:75px}
+      .product-grid{grid-template-columns:repeat(3,1fr)}.category-grid{gap:15px}
+      .hero-copy{padding:55px 7%}
+    }
+    @media(max-width:760px){
+      .section{padding:65px 0}.christmas-banner:before,.christmas-banner:after{display:none}
+      .nav-wrap{min-height:68px}.menu-toggle{display:block}.nav-actions{margin-left:auto}
+      .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px;box-shadow:var(--shadow)}
+      .nav-links.open{display:flex}.nav-links a{font-size:.85rem}
+      .search-box{display:none}
+      .hero{grid-template-columns:1fr}.hero-copy{padding:65px 7%}.hero-image{min-height:390px}
+      .hero-note{left:18px;bottom:18px}
+      .category-grid{grid-template-columns:repeat(2,1fr)}.category-card,.category-card img{min-height:260px;height:260px}
+      .product-grid{grid-template-columns:repeat(2,1fr);gap:13px}.product-image{height:210px}.product-info{padding:12px}
+      .festive-layout,.about-layout,.contact-layout{grid-template-columns:1fr;gap:35px}
+      .festive-image{height:300px;grid-row:1}.about-image{height:360px;max-width:500px;width:90%}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+      .gallery-item:first-child{grid-row:span 2}.gallery-item:nth-child(4){grid-column:span 1}
+      .review-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:480px){
+      .banner-copy{font-size:.65rem}.banner-offer{font-size:.9rem}.banner-btn{padding:5px 9px}
+      .brand-name{font-size:1.45rem}.nav-actions{gap:6px}
+      .hero-copy h1{font-size:3.2rem}.hero-actions .btn{width:100%}
+      .category-grid{grid-template-columns:1fr}.category-card,.category-card img{height:280px}
+      .product-grid{gap:10px}.product-image{height:165px}.product-info h3{font-size:1.08rem}
+      .product-actions{flex-direction:column}.filter-bar{align-items:stretch}.filter-buttons{gap:6px}
+      .filter-btn{padding:7px 10px;font-size:.65rem}.product-search{width:100%}
+      .feature-grid{gap:10px}.feature-card{padding:20px 10px}
+      .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .contact-form{padding:20px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+      .modal-content{grid-template-columns:1fr;max-height:90vh;overflow:auto}.modal-content img{height:230px;min-height:0}
+      .modal-copy{padding:22px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Christmas promotion banner -->
+  <div class="christmas-banner">
+    <div class="banner-inner">
+      <span class="banner-copy">✧ MERRY CHRISTMAS – MEGA JEWELLERY SALE! ✧</span>
+      <span class="banner-offer">UP TO 30% OFF</span>
+      <span class="banner-copy">Celebrate the Season of Giving with Shana Jewels</span>
+      <a class="banner-btn" href="#products">SHOP NOW →</a>
+    </div>
+  </div>
+
+  <!-- Sticky site header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Shana Jewels home">
+        <span class="brand-mark">S</span><span class="brand-name">Shana Jewels<small>Tradition • Beauty • Grace</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li><li><a href="#collections">Collections</a></li><li><a href="#products">Products</a></li>
+          <li><a href="#about">About Us</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <label class="search-box" aria-label="Search products">⌕ <input id="headerSearch" type="search" placeholder="Search"></label>
+        <button class="icon-btn" aria-label="Wishlist items">♡<span class="count" id="wishlistCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero introduction -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">The art of Indian adornment</span>
+        <h1>Where Tradition Meets Timeless Elegance</h1>
+        <p>Discover the beauty of Indian heritage through thoughtfully inspired jewellery. From everyday grace to unforgettable celebrations, find a piece that tells your story.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#collections">Explore Collection <span>→</span></a>
+          <a class="btn btn-outline" href="#christmas">Shop Christmas Offers</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85" alt="Elegant gold necklace and traditional jewellery">
+        <div class="hero-note"><strong>Made to be cherished</strong><span>Jewellery with a story</span></div>
+      </div>
+    </section>
+
+    <!-- Jewellery category collection cards -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Find your signature style</span><h2>Explore Our Collections</h2><div class="gold-line"></div><p>Inspired by artistry, culture and the little moments worth celebrating.</p></div>
+        <div class="category-grid">
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" alt="Gold necklace collection"><div class="category-info"><h3>Gold Necklaces</h3><a href="#products" data-filter="Necklaces">Explore collection →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80" alt="Traditional earrings"><div class="category-info"><h3>Traditional Earrings</h3><a href="#products" data-filter="Earrings">Explore collection →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="Gold bangles"><div class="category-info"><h3>Gold Bangles</h3><a href="#products" data-filter="Bangles">Explore collection →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80" alt="Bridal jewellery"><div class="category-info"><h3>Bridal Jewellery</h3><a href="#products" data-filter="Bridal">Explore collection →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80" alt="Temple inspired jewellery"><div class="category-info"><h3>Temple Jewellery</h3><a href="#products" data-filter="Temple">Explore collection →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80" alt="Minimal everyday jewellery"><div class="category-info"><h3>Daily Wear Jewellery</h3><a href="#products" data-filter="Daily Wear">Explore collection →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product grid with live search and category filters -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Handpicked favourites</span><h2>Featured Jewellery</h2><div class="gold-line"></div><p>Explore signature pieces for every celebration and every day.</p></div>
+        <div class="filter-bar">
+          <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-filter="All">All</button><button class="filter-btn" data-filter="Necklaces">Necklaces</button><button class="filter-btn" data-filter="Earrings">Earrings</button><button class="filter-btn" data-filter="Bangles">Bangles</button><button class="filter-btn" data-filter="Bridal">Bridal</button><button class="filter-btn" data-filter="Temple">Temple</button><button class="filter-btn" data-filter="Daily Wear">Daily Wear</button>
+          </div>
+          <input class="product-search" id="productSearch" type="search" placeholder="Search jewellery by name..." aria-label="Search products">
+        </div>
+        <div class="product-grid" id="productGrid">
+          <!-- Product cards are rendered by the JavaScript product data below. -->
+        </div>
+        <p class="sample-label">All prices shown are illustrative sample prices in INR, not live gold-market quotations.</p>
+      </div>
+    </section>
+
+    <!-- Christmas seasonal offer -->
+    <section class="section festive" id="christmas">
+      <div class="container festive-layout">
+        <div>
+          <span class="eyebrow">A little sparkle for the season</span>
+          <h2>Celebrate Christmas in Golden Style</h2>
+          <div class="offer-number">UP TO 30% OFF</div>
+          <p>Make the season memorable with jewellery that shines as brightly as your celebrations. Find a thoughtful gift or treat yourself to something beautiful.</p>
+          <a class="btn" href="#products">Shop the festive edit →</a>
+          <p class="offer-note">Promotional example only. The offer, dates and eligible products can be changed by the store.</p>
+        </div>
+        <div class="festive-image"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85" alt="Festive gold jewellery gift inspiration"></div>
+      </div>
+    </section>
+
+    <!-- Brand story -->
+    <section class="section" id="about">
+      <div class="container about-layout">
+        <div class="about-image"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85" alt="Intricate traditional jewellery craftsmanship"></div>
+        <div class="about-copy"><span class="eyebrow">Our story</span><h2>The Beauty of Tradition, The Elegance of Shana</h2><div class="gold-line" style="margin-left:0"></div>
+          <p>At Shana Jewels, we celebrate the artistry and emotion woven into traditional Indian jewellery. Our design inspiration comes from cultural heritage, graceful details and the timeless beauty of craftsmanship.</p>
+          <p>Whether it is a cherished bridal moment, a festive gathering or an everyday occasion, we believe every piece should make you feel beautifully yourself.</p>
+          <div class="signature">With love, Shana Jewels</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand benefits -->
+    <section class="section features">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">The Shana promise</span><h2>Why Choose Shana Jewels?</h2><div class="gold-line"></div><p>Thoughtful details and a love for jewellery that lasts beyond trends.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">✧</div><h3>Elegant Traditional Designs</h3><p>Heritage-inspired details with a graceful finish.</p></article>
+          <article class="feature-card"><div class="feature-icon">♢</div><h3>Quality Craftsmanship</h3><p>Care and attention in every design detail.</p></article>
+          <article class="feature-card"><div class="feature-icon">❀</div><h3>Beautiful Bridal Collections</h3><p>Special pieces for your once-in-a-lifetime moments.</p></article>
+          <article class="feature-card"><div class="feature-icon">♡</div><h3>Customer Satisfaction</h3><p>A warm, helpful experience from enquiry to choice.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jewellery photo gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">A closer look</span><h2>The Shana Gallery</h2><div class="gold-line"></div><p>A celebration of necklaces, bangles, earrings and bridal artistry.</p></div>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" alt="Gold necklace detail"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80" alt="Traditional earrings"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="Bangle jewellery"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=80" alt="Bridal jewellery inspiration"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80" alt="Temple jewellery inspired design"></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80" alt="Gold jewellery close-up"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample customer testimonials -->
+    <section class="section testimonials">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Kind words</span><h2>Stories from Our Customers</h2><div class="gold-line"></div><p>Sample testimonials shown for website demonstration.</p></div>
+        <div class="review-grid">
+          <article class="review-card"><div class="stars">★★★★★</div><p>“The traditional detailing is so graceful. I found a beautiful piece for a family celebration.”</p><strong>— Ananya R.</strong></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>“The collection feels elegant and timeless. The designs made choosing a gift a lovely experience.”</p><strong>— Priya M.</strong></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>“I love the blend of heritage-inspired style and delicate finishing. Beautiful inspiration for bridal looks.”</p><strong>— Kavya S.</strong></article>
+        </div>
+        <p class="sample-label">These are example reviews, not verified customer endorsements.</p>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ accordion -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Need to know?</span><h2>Frequently Asked Questions</h2><div class="gold-line"></div></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">What jewellery collections do you offer?<span>＋</span></button><div class="faq-answer">Our showcased collections include necklaces, traditional earrings, bangles, bridal-inspired designs, temple jewellery and daily-wear styles.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">How can I check product availability?<span>＋</span></button><div class="faq-answer">Send us an enquiry with the product name or a screenshot. Our team can confirm current availability and details.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Can I enquire about custom jewellery?<span>＋</span></button><div class="faq-answer">Yes. Use the contact form or WhatsApp enquiry link to share your design idea, preferred style and occasion.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">How do I make a product enquiry?<span>＋</span></button><div class="faq-answer">Choose the product and use the contact form or WhatsApp link. Include the product name so we can help you more quickly.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">How should I care for my jewellery?<span>＋</span></button><div class="faq-answer">Keep pieces dry, store them separately in a soft pouch, and avoid direct contact with perfume, sprays and household chemicals. Follow the care advice supplied with your specific piece.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact form: front-end validation only -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy"><span class="eyebrow">We would love to hear from you</span><h2>Let's Find Your Perfect Piece</h2><p>Have a question, a special request or a design in mind? Send us a note and let us know how we can help.</p>
+          <div class="contact-detail"><strong>Phone:</strong> +91 XXXXX XXXXX</div>
+          <div class="contact-detail"><strong>Email:</strong> hello@shanajewels.example</div>
+          <div class="contact-detail"><strong>Hours:</strong> Monday – Saturday, 10 AM – 6 PM</div>
+          <a class="whatsapp" href="https://wa.me/910000000000?text=Hello%20Shana%20Jewels%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">☏ Enquire on WhatsApp →</a>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" required></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+            <div class="field full"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+            <div class="field full"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Tell us what you're looking for..." required></textarea></div>
+          </div>
+          <button class="btn" type="submit">Submit Enquiry →</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+          <p class="form-note">Demo form: this page validates your details in the browser but does not send or store messages. A backend or form service is needed for real submissions.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer links and brand information -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about"><a class="brand" href="#home"><span class="brand-mark">S</span><span class="brand-name">Shana Jewels<small>Tradition • Beauty • Grace</small></span></a><p>Celebrating the beauty of Indian heritage with timeless, graceful jewellery inspiration for every occasion.</p><div class="socials"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Pinterest">p</a></div></div>
+        <div class="footer-col"><h3>Quick Links</h3><a href="#home">Home</a><a href="#collections">Collections</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a></div>
+        <div class="footer-col"><h3>Collections</h3><a href="#products">Gold Necklaces</a><a href="#products">Traditional Earrings</a><a href="#products">Gold Bangles</a><a href="#products">Bridal Jewellery</a><a href="#products">Temple Jewellery</a></div>
+        <div class="footer-col"><h3>Get in Touch</h3><p>+91 XXXXX XXXXX</p><p>hello@shanajewels.example</p><p>India</p><a href="#contact">Send an enquiry →</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Shana Jewels. All rights reserved. | Designed with ✧</div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <!-- Product quick-view modal -->
+  <div class="modal" id="quickModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close quick view">×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-copy"><span class="product-category" id="modalCategory"></span><h3 id="modalName"></h3><div class="price" id="modalPrice"></div><p id="modalDescription"></p><a class="btn" href="#contact" id="modalEnquire">Enquire Now →</a></div>
+    </div>
+  </div>
+
+  <script>
+    // Product catalogue: sample prices are illustrative only, not live gold rates.
+    const products = [
+      {id:1,name:"Royal Gold Necklace",category:"Necklaces",price:48999,oldPrice:55999,tag:"Bestseller",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",description:"A statement necklace inspired by classic Indian elegance, perfect for festive celebrations."},
+      {id:2,name:"Traditional Jhumka",category:"Earrings",price:4299,oldPrice:4999,tag:"Festive pick",image:"https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80",description:"Graceful jhumka-inspired earrings that add a traditional finish to your look."},
+      {id:3,name:"Antique Gold Bangles",category:"Bangles",price:12999,oldPrice:14999,tag:"New",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80",description:"A pair of antique-finish bangles inspired by heirloom jewellery."},
+      {id:4,name:"Bridal Jewellery Set",category:"Bridal",price:75999,oldPrice:89999,tag:"Bridal edit",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80",description:"A celebration-ready bridal-inspired set designed to complement treasured occasions."},
+      {id:5,name:"Temple Jewellery Pendant",category:"Temple",price:8999,oldPrice:null,tag:"Heritage",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80",description:"A temple-inspired pendant with traditional motifs and an elegant silhouette."},
+      {id:6,name:"Classic Gold Chain",category:"Daily Wear",price:15999,oldPrice:17999,tag:"Everyday",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80",description:"A versatile chain-inspired design for understated everyday styling."},
+      {id:7,name:"Traditional Earrings",category:"Earrings",price:5499,oldPrice:null,tag:"Elegant",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80",description:"Beautiful traditional earrings that pair effortlessly with ethnic outfits."},
+      {id:8,name:"Lakshmi Coin Necklace",category:"Necklaces",price:32999,oldPrice:37999,tag:"Classic",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80",description:"A coin-necklace-inspired design celebrating auspicious traditional artistry."}
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    const productSearch = document.getElementById("productSearch");
+    const headerSearch = document.getElementById("headerSearch");
+    const filterButtons = document.getElementById("filterButtons");
+    let activeCategory = "All";
+
+    // Format numbers as Indian rupee amounts.
+    function formatPrice(amount) {
+      return new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(amount);
+    }
+
+    // Read wishlist safely from localStorage; use an empty list if storage is unavailable.
+    function getWishlist() {
+      try { return JSON.parse(localStorage.getItem("shanaWishlist")) || []; }
+      catch (error) { return []; }
+    }
+    let wishlist = getWishlist();
+
+    function updateWishlistCount() {
+      document.getElementById("wishlistCount").textContent = wishlist.length;
+    }
+
+    // Render products based on the selected category and search text.
+    function renderProducts() {
+      const query = productSearch.value.trim().toLowerCase();
+      const matches = products.filter(product => {
+        const categoryMatch = activeCategory === "All" || product.category === activeCategory;
+        const searchMatch = product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query);
+        return categoryMatch && searchMatch;
+      });
+
+      if (!matches.length) {
+        productGrid.innerHTML = '<div class="no-results">♡<h3>No matching jewellery found</h3><p>Try another search or choose a different category.</p></div>';
+        return;
+      }
+
+      productGrid.innerHTML = matches.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <span class="product-tag">${product.tag}</span>
+            <button class="wishlist ${wishlist.includes(product.id) ? "active" : ""}" data-wishlist="${product.id}" aria-label="Toggle ${product.name} wishlist">${wishlist.includes(product.id) ? "♥" : "♡"}</button>
+          </div>
+          <div class="product-info">
+            <span class="product-category">${product.category}</span>
+            <h3>${product.name}</h3>
+            <div class="price">${formatPrice(product.price)} ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}</div>
+            <div class="product-actions">
+              <button class="btn quick-btn" data-quick="${product.id}">Quick View</button>
+              <button class="btn" data-enquire="${product.id}">Enquire</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    // Event delegation handles wishlist and quick-view buttons on all rendered cards.
+    productGrid.addEventListener("click", event => {
+      const wishlistButton = event.target.closest("[data-wishlist]");
+      const quickButton = event.target.closest("[data-quick]");
+      const enquireButton = event.target.closest("[data-enquire]");
+
+      if (wishlistButton) {
+        const id = Number(wishlistButton.dataset.wishlist);
+        wishlist = wishlist.includes(id) ? wishlist.filter(item => item !== id) : [...wishlist, id];
+        try { localStorage.setItem("shanaWishlist", JSON.stringify(wishlist)); } catch (error) { /* Storage may be disabled. */ }
+        updateWishlistCount();
+        renderProducts();
+      }
+      if (quickButton) openQuickView(Number(quickButton.dataset.quick));
+      if (enquireButton) {
+        const item = products.find(product => product.id === Number(enquireButton.dataset.enquire));
+        document.getElementById("message").value = `Hello, I would like to enquire about ${item.name}.`;
+        document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+      }
+    });
+
+    // Product quick-view modal.
+    function openQuickView(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+      document.getElementById("modalImage").src = product.image;
+      document.getElementById("modalImage").alt = product.name;
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalName").textContent = product.name;
+      document.getElementById("modalPrice").textContent = formatPrice(product.price);
+      document.getElementById("modalDescription").textContent = product.description;
+      document.getElementById("quickModal").classList.add("show");
+    }
+    function closeQuickView() { document.getElementById("quickModal").classList.remove("show"); }
+    document.getElementById("modalClose").addEventListener("click", closeQuickView);
+    document.getElementById("quickModal").addEventListener("click", event => {
+      if (event.target.id === "quickModal") closeQuickView();
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeQuickView(); });
+
+    // Category filters and search fields stay in sync.
+    filterButtons.addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeCategory = button.dataset.filter;
+      filterButtons.querySelectorAll(".filter-btn").forEach(item => item.classList.toggle("active", item === button));
+      renderProducts();
+    });
+    productSearch.addEventListener("input", renderProducts);
+    headerSearch.addEventListener("input", () => {
+      productSearch.value = headerSearch.value;
+      renderProducts();
+      if (headerSearch.value) document.getElementById("products").scrollIntoView({behavior:"smooth"});
+    });
+
+    // Category links from the collection cards select the matching product filter.
+    document.querySelectorAll("[data-filter].category-link").forEach(link => link.addEventListener("click", () => {}));
+    document.querySelectorAll(".category-info a[data-filter]").forEach(link => {
+      link.addEventListener("click", () => {
+        const category = link.dataset.filter;
+        activeCategory = category;
+        filterButtons.querySelectorAll(".filter-btn").forEach(button => button.classList.toggle("active", button.dataset.filter === category));
+        renderProducts();
+      });
+    });
+
+    // Mobile navigation opens and closes on menu tap or navigation selection.
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+
+    // FAQ accordion: one answer is open at a time.
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const willOpen = !item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(row => {
+          row.classList.remove("open");
+          row.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+          row.querySelector(".faq-question span").textContent = "＋";
+        });
+        if (willOpen) {
+          item.classList.add("open");
+          button.setAttribute("aria-expanded", "true");
+          button.querySelector("span").textContent = "−";
+        }
+      });
+    });
+
+    // Front-end form checks only; no message is sent to a server.
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const output = document.getElementById("formMessage");
+      const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const phoneIsValid = /^[+0-9\s()-]{7,18}$/.test(phone);
+
+      if (!name || !email || !phone || !message) {
+        output.textContent = "Please complete all fields before submitting.";
+      } else if (!emailIsValid) {
+        output.textContent = "Please enter a valid email address.";
+      } else if (!phoneIsValid) {
+        output.textContent = "Please enter a valid phone number.";
+      } else {
+        output.textContent = "Thank you! Your details passed the demo validation. No message has been sent.";
+        event.target.reset();
+      }
+    });
+
+    // Back-to-top button appears after scrolling.
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 500));
+    backTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+    // Initial page setup.
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateWishlistCount();
+    renderProducts();
+  </script>
+</body>
+</html>
